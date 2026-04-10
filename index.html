@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula 1.3: Comunicação de Dados</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Smooth scrolling for anchor links */
+        html { scroll-behavior: smooth; }
+        .fade-in { animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .correct-answer { background-color: #dcfce7; border-color: #22c55e; color: #166534; }
+        .wrong-answer { background-color: #fee2e2; border-color: #ef4444; color: #991b1b; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased">
+
+    <!-- Navbar -->
+    <nav class="bg-blue-700 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-network-wired text-2xl"></i>
+                    <span class="font-bold text-xl tracking-tight">Redes de Computadores</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row gap-8">
+        
+        <!-- Sidebar / Table of Contents -->
+        <aside class="md:w-1/4 flex-shrink-0 relative hidden md:block">
+            <div class="sticky top-24 bg-white p-6 rounded-xl shadow-md border border-gray-100">
+                <h3 class="font-bold text-lg mb-4 text-blue-800 border-b pb-2">Índice da Aula</h3>
+                <ul class="space-y-3 text-sm font-medium text-gray-600">
+                    <li><a href="#intro" class="hover:text-blue-600 transition-colors"><i class="fas fa-play-circle mr-2 w-4"></i>1.3 Introdução</a></li>
+                    <li><a href="#protocolos" class="hover:text-blue-600 transition-colors"><i class="fas fa-handshake mr-2 w-4"></i>1.3.1 Protocolos</a></li>
+                    <li><a href="#meios" class="hover:text-blue-600 transition-colors"><i class="fas fa-wifi mr-2 w-4"></i>1.3.2 Meios de Transmissão</a></li>
+                    <li><a href="#sinais" class="hover:text-blue-600 transition-colors"><i class="fas fa-wave-square mr-2 w-4"></i>1.3.3 Sinais</a></li>
+                    <li><a href="#multiplexacao" class="hover:text-blue-600 transition-colors"><i class="fas fa-layer-group mr-2 w-4"></i>1.3.4 Multiplexação</a></li>
+                    <li><a href="#modos" class="hover:text-blue-600 transition-colors"><i class="fas fa-exchange-alt mr-2 w-4"></i>1.3.5 Modos de Operação</a></li>
+                    <li><a href="#exercicios" class="hover:text-blue-600 transition-colors"><i class="fas fa-tasks mr-2 w-4"></i>Exercícios</a></li>
+                    <li><a href="#desafio" class="hover:text-blue-600 transition-colors"><i class="fas fa-trophy mr-2 w-4"></i>Desafio Prático</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="md:w-3/4 space-y-12">
+            
+            <!-- Header section -->
+            <header id="intro" class="bg-white rounded-2xl shadow-sm border border-gray-200 p-8 fade-in">
+                <h1 class="text-4xl font-extrabold text-gray-900 mb-4 text-transparent bg-clip-text bg-gradient-to-r from-blue-700 to-cyan-600">1.3 Comunicação de Dados</h1>
+                <p class="text-lg text-gray-600 leading-relaxed">
+                    A comunicação de dados é a troca de informações entre dois dispositivos através de algum meio de transmissão. Para que essa comunicação seja eficaz, não basta apenas conectar os cabos; é necessário que os dispositivos "falem a mesma língua", utilizem os meios adequados e sigam regras preestabelecidas.
+                </p>
+            </header>
+
+            <!-- 1.3.1 Protocolos -->
+            <section id="protocolos" class="scroll-mt-24 fade-in">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="bg-blue-100 p-3 rounded-lg text-blue-700"><i class="fas fa-handshake text-xl"></i></div>
+                    <h2 class="text-3xl font-bold text-gray-800">1.3.1 Protocolos de Comunicação</h2>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                    <p class="mb-4 text-gray-700 text-justify">
+                        Um <strong>protocolo</strong> é um conjunto de regras e convenções que governa a troca de informações entre dispositivos em uma rede. Sem um protocolo, dois dispositivos podem estar conectados, mas não conseguirão se entender.
+                    </p>
+                    
+                    <div class="grid md:grid-cols-2 gap-6 mt-6">
+                        <div class="bg-indigo-50 rounded-lg p-5 border border-indigo-100">
+                            <h4 class="font-bold text-indigo-800 mb-2"><i class="fas fa-lightbulb text-yellow-500 mr-2"></i>Analogia</h4>
+                            <p class="text-sm text-indigo-900">Imagine duas pessoas tentando conversar. Uma fala apenas Japonês e a outra apenas Português. Mesmo que elas consigam se ouvir (conexão física), elas não se entendem. O protocolo seria a decisão de ambas falarem em Inglês (regras em comum) e usarem regras como "esperar o outro terminar de falar para começar" (controle de fluxo).</p>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-5 border border-gray-200">
+                            <h4 class="font-bold text-gray-800 mb-2"><i class="fas fa-laptop-code text-blue-500 mr-2"></i>Exemplos Reais</h4>
+                            <ul class="list-disc list-inside text-sm text-gray-700 space-y-1">
+                                <li><strong>HTTP/HTTPS:</strong> Regras para transferir páginas web.</li>
+                                <li><strong>TCP/IP:</strong> Protocolo base da internet para roteamento e garantia de entrega.</li>
+                                <li><strong>SMTP:</strong> Protocolo para envio de e-mails.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 1.3.2 Meios de Transmissão -->
+            <section id="meios" class="scroll-mt-24 fade-in">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="bg-green-100 p-3 rounded-lg text-green-700"><i class="fas fa-route text-xl"></i></div>
+                    <h2 class="text-3xl font-bold text-gray-800">1.3.2 Meios de Transmissão</h2>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                    <p class="mb-6 text-gray-700">
+                        O meio de transmissão é o caminho físico pelo qual a mensagem viaja do emissor ao receptor. Eles são divididos em duas grandes categorias: Guiados (com fio) e Não Guiados (sem fio).
+                    </p>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <!-- Guiados -->
+                        <div class="border border-green-200 rounded-lg overflow-hidden">
+                            <div class="bg-green-50 p-3 border-b border-green-200 font-bold text-green-800 flex items-center">
+                                <i class="fas fa-ethernet mr-2"></i> Guiados (Físicos)
+                            </div>
+                            <div class="p-4 bg-white text-sm text-gray-700 space-y-3">
+                                <div>
+                                    <strong class="block text-gray-900">Par Trançado (Cabo de Rede comum)</strong>
+                                    Fios de cobre enrolados para reduzir interferência. Muito comum em redes locais (LAN).
+                                </div>
+                                <div>
+                                    <strong class="block text-gray-900">Cabo Coaxial</strong>
+                                    Usado tradicionalmente em TV a cabo, suporta maiores distâncias que o par trançado.
+                                </div>
+                                <div>
+                                    <strong class="block text-gray-900">Fibra Óptica</strong>
+                                    Transmite dados usando pulsos de luz. Altíssima velocidade, imune a interferências eletromagnéticas.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Não Guiados -->
+                        <div class="border border-sky-200 rounded-lg overflow-hidden">
+                            <div class="bg-sky-50 p-3 border-b border-sky-200 font-bold text-sky-800 flex items-center">
+                                <i class="fas fa-wifi mr-2"></i> Não Guiados (Sem Fio)
+                            </div>
+                            <div class="p-4 bg-white text-sm text-gray-700 space-y-3">
+                                <div>
+                                    <strong class="block text-gray-900">Ondas de Rádio (Wi-Fi, Bluetooth)</strong>
+                                    Se espalham em todas as direções, atravessam paredes, ideais para comunicação local.
+                                </div>
+                                <div>
+                                    <strong class="block text-gray-900">Micro-ondas</strong>
+                                    Comunicação direcional (antena para antena) ou via satélite. Exige linha de visada.
+                                </div>
+                                <div>
+                                    <strong class="block text-gray-900">Infravermelho</strong>
+                                    Usado em curtas distâncias (controle remoto), não atravessa paredes.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 1.3.3 Sinais -->
+            <section id="sinais" class="scroll-mt-24 fade-in">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="bg-purple-100 p-3 rounded-lg text-purple-700"><i class="fas fa-wave-square text-xl"></i></div>
+                    <h2 class="text-3xl font-bold text-gray-800">1.3.3 Sinais de Comunicação</h2>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                    <p class="mb-4 text-gray-700">
+                        A informação (dados, voz, vídeo) precisa ser convertida em um formato físico para trafegar pelos meios de transmissão. Esse formato é o <strong>sinal</strong> eletromagnético, que pode ser analógico ou digital.
+                    </p>
+
+                    <div class="flex flex-col md:flex-row gap-6 mt-6">
+                        <div class="flex-1 bg-white border-2 border-purple-100 rounded-xl p-5 hover:border-purple-300 transition-colors">
+                            <div class="text-center mb-4 text-purple-500">
+                                <!-- SVG for Analog Wave -->
+                                <svg class="w-16 h-16 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12c3-4 6-4 9 0s6 4 9 0"></path></svg>
+                            </div>
+                            <h3 class="text-lg font-bold text-center text-gray-800 mb-2">Sinal Analógico</h3>
+                            <p class="text-sm text-gray-600 text-justify">
+                                É contínuo no tempo e pode assumir infinitos valores em um intervalo. Varia suavemente como uma onda real.
+                            </p>
+                            <div class="mt-3 text-sm text-purple-800 bg-purple-50 p-2 rounded">
+                                <strong>Exemplo:</strong> O som da voz humana no ar, rádio FM, discos de vinil. Mais suscetível a ruídos.
+                            </div>
+                        </div>
+
+                        <div class="flex-1 bg-white border-2 border-indigo-100 rounded-xl p-5 hover:border-indigo-300 transition-colors">
+                            <div class="text-center mb-4 text-indigo-500">
+                                <!-- SVG for Digital Wave -->
+                                <svg class="w-16 h-16 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12h4v-6h4v12h4v-6h6"></path></svg>
+                            </div>
+                            <h3 class="text-lg font-bold text-center text-gray-800 mb-2">Sinal Digital</h3>
+                            <p class="text-sm text-gray-600 text-justify">
+                                É discreto, possuindo um número limitado de valores definidos. Em computação, geralmente assume dois estados (0 e 1).
+                            </p>
+                            <div class="mt-3 text-sm text-indigo-800 bg-indigo-50 p-2 rounded">
+                                <strong>Exemplo:</strong> Dados dentro de um computador, cabos HDMI, arquivos MP3. Mais fácil de recuperar dados sem perdas.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 1.3.4 Multiplexação -->
+            <section id="multiplexacao" class="scroll-mt-24 fade-in">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="bg-yellow-100 p-3 rounded-lg text-yellow-700"><i class="fas fa-layer-group text-xl"></i></div>
+                    <h2 class="text-3xl font-bold text-gray-800">1.3.4 Multiplexação</h2>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                    <p class="mb-4 text-gray-700">
+                        Multiplexação é a técnica que permite que <strong>vários sinais compartilhem o mesmo meio de transmissão</strong> simultaneamente. É uma forma de otimizar os recursos da rede.
+                    </p>
+                    
+                    <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-6">
+                        <p class="text-yellow-800 text-sm">
+                            <strong>A Grande Analogia: A Rodovia.</strong> Se cada pessoa tivesse que construir sua própria estrada para ir ao trabalho, seria inviável. Em vez disso, construímos uma estrada grande (o meio) e a dividimos em faixas (frequência) ou os carros se revezam na passagem (tempo). Isso é multiplexação!
+                        </p>
+                    </div>
+
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <div class="border border-gray-200 p-4 rounded-lg">
+                            <h4 class="font-bold text-gray-800 mb-2">FDM</h4>
+                            <p class="text-xs text-gray-500 mb-2">(Multiplexação por Divisão de Frequência)</p>
+                            <p class="text-sm text-gray-700">O meio é dividido em canais de frequências diferentes. <strong>Exemplo:</strong> Estações de Rádio FM ou canais de TV a cabo.</p>
+                        </div>
+                        <div class="border border-gray-200 p-4 rounded-lg">
+                            <h4 class="font-bold text-gray-800 mb-2">TDM</h4>
+                            <p class="text-xs text-gray-500 mb-2">(Multiplexação por Divisão de Tempo)</p>
+                            <p class="text-sm text-gray-700">Cada usuário recebe uma fração de tempo ("fatia") do canal inteiro para transmitir. <strong>Exemplo:</strong> Redes de telefonia móvel antigas.</p>
+                        </div>
+                        <div class="border border-gray-200 p-4 rounded-lg">
+                            <h4 class="font-bold text-gray-800 mb-2">WDM</h4>
+                            <p class="text-xs text-gray-500 mb-2">(Multiplexação por Divisão de Comprimento de Onda)</p>
+                            <p class="text-sm text-gray-700">Uma variação do FDM específica para fibras ópticas, combinando diferentes cores (frequências) de luz.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 1.3.5 Modos de Operação -->
+            <section id="modos" class="scroll-mt-24 fade-in">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="bg-red-100 p-3 rounded-lg text-red-700"><i class="fas fa-exchange-alt text-xl"></i></div>
+                    <h2 class="text-3xl font-bold text-gray-800">1.3.5 Modos de Operação (Transmissão)</h2>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                    <p class="mb-6 text-gray-700">
+                        O modo de operação define a <strong>direcionalidade</strong> do fluxo de informações entre os dispositivos conectados.
+                    </p>
+
+                    <div class="space-y-6">
+                        <!-- Simplex -->
+                        <div class="flex items-start bg-gray-50 p-4 rounded-lg border border-gray-100">
+                            <div class="text-2xl text-red-500 mr-4 mt-1"><i class="fas fa-arrow-right"></i></div>
+                            <div>
+                                <h3 class="font-bold text-lg text-gray-800">Simplex</h3>
+                                <p class="text-sm text-gray-600 mt-1">A comunicação é unidirecional. Um dispositivo só transmite e o outro só recebe. Não há caminho de volta.</p>
+                                <p class="text-sm mt-2"><span class="bg-gray-200 text-gray-800 px-2 py-1 rounded text-xs font-bold">Exemplo</span> Teclado para CPU; Transmissão de TV aberta ou Rádio.</p>
+                            </div>
+                        </div>
+
+                        <!-- Half-Duplex -->
+                        <div class="flex items-start bg-gray-50 p-4 rounded-lg border border-gray-100">
+                            <div class="text-2xl text-orange-500 mr-4 mt-1"><i class="fas fa-arrows-alt-h"></i></div>
+                            <div>
+                                <h3 class="font-bold text-lg text-gray-800">Half-Duplex</h3>
+                                <p class="text-sm text-gray-600 mt-1">Ambos podem transmitir e receber, <strong>mas não ao mesmo tempo</strong>. Enquanto um fala, o outro escuta, e vice-versa.</p>
+                                <p class="text-sm mt-2"><span class="bg-gray-200 text-gray-800 px-2 py-1 rounded text-xs font-bold">Exemplo</span> Walkie-talkies (Rádio amador). "Câmbio, desligo".</p>
+                            </div>
+                        </div>
+
+                        <!-- Full-Duplex -->
+                        <div class="flex items-start bg-gray-50 p-4 rounded-lg border border-gray-100">
+                            <div class="text-2xl text-green-500 mr-4 mt-1">
+                                <div class="flex flex-col gap-0 leading-none">
+                                    <i class="fas fa-long-arrow-alt-right"></i>
+                                    <i class="fas fa-long-arrow-alt-left -mt-1"></i>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg text-gray-800">Full-Duplex</h3>
+                                <p class="text-sm text-gray-600 mt-1">Ambos podem transmitir e receber dados <strong>simultaneamente</strong>.</p>
+                                <p class="text-sm mt-2"><span class="bg-gray-200 text-gray-800 px-2 py-1 rounded text-xs font-bold">Exemplo</span> Ligação telefônica padrão; Redes Ethernet modernas.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Divider -->
+            <hr class="border-gray-300 border-2 border-dashed">
+
+            <!-- Exercícios de Fixação -->
+            <section id="exercicios" class="scroll-mt-24 fade-in">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="bg-blue-600 p-3 rounded-lg text-white"><i class="fas fa-tasks text-xl"></i></div>
+                    <h2 class="text-3xl font-bold text-gray-800">Exercícios de Fixação</h2>
+                </div>
+                
+                <div class="space-y-6" id="quiz-container">
+                    
+                    <!-- Questão 1 -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 quiz-question">
+                        <h4 class="font-bold text-lg text-gray-800 mb-4">1. Se você precisa instalar uma rede em um galpão industrial com muita interferência eletromagnética de máquinas pesadas, qual meio de transmissão guiado é o mais seguro e eficiente?</h4>
+                        <div class="space-y-2">
+                            <button class="w-full text-left p-3 border rounded-lg hover:bg-gray-50 transition-colors" onclick="checkAnswer(this, false)">A) Cabo Coaxial</button>
+                            <button class="w-full text-left p-3 border rounded-lg hover:bg-gray-50 transition-colors" onclick="checkAnswer(this, true, 'A Fibra Óptica utiliza luz para transmitir dados, o que a torna totalmente imune à interferência eletromagnética (EMI) gerada por máquinas industriais.')">B) Fibra Óptica</button>
+                            <button class="w-full text-left p-3 border rounded-lg hover:bg-gray-50 transition-colors" onclick="checkAnswer(this, false)">C) Par Trançado</button>
+                            <button class="w-full text-left p-3 border rounded-lg hover:bg-gray-50 transition-colors" onclick="checkAnswer(this, false)">D) Wi-Fi</button>
+                        </div>
+                        <div class="mt-4 hidden p-3 rounded-lg text-sm feedback-div"></div>
+                    </div>
+
+                    <!-- Questão 2 -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 quiz-question">
+                        <h4 class="font-bold text-lg text-gray-800 mb-4">2. Um painel eletrônico de mensagens em uma rodovia apenas recebe as atualizações de texto enviadas pela central de trânsito, sem enviar nenhuma resposta de volta. Qual é o modo de operação dessa comunicação?</h4>
+                        <div class="space-y-2">
+                            <button class="w-full text-left p-3 border rounded-lg hover:bg-gray-50 transition-colors" onclick="checkAnswer(this, false)">A) Half-Duplex</button>
+                            <button class="w-full text-left p-3 border rounded-lg hover:bg-gray-50 transition-colors" onclick="checkAnswer(this, false)">B) Full-Duplex</button>
+                            <button class="w-full text-left p-3 border rounded-lg hover:bg-gray-50 transition-colors" onclick="checkAnswer(this, true, 'Correto! A comunicação ocorre em apenas um sentido (da central para o painel), caracterizando o modo Simplex.')">C) Simplex</button>
+                            <button class="w-full text-left p-3 border rounded-lg hover:bg-gray-50 transition-colors" onclick="checkAnswer(this, false)">D) Multiplexado</button>
+                        </div>
+                        <div class="mt-4 hidden p-3 rounded-lg text-sm feedback-div"></div>
+                    </div>
+
+                    <!-- Questão 3 -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 quiz-question">
+                        <h4 class="font-bold text-lg text-gray-800 mb-4">3. Qual técnica permite que as operadoras de TV a cabo enviem centenas de canais simultaneamente através de um único cabo coaxial para a sua casa?</h4>
+                        <div class="space-y-2">
+                            <button class="w-full text-left p-3 border rounded-lg hover:bg-gray-50 transition-colors" onclick="checkAnswer(this, false)">A) Modulação Simplex</button>
+                            <button class="w-full text-left p-3 border rounded-lg hover:bg-gray-50 transition-colors" onclick="checkAnswer(this, false)">B) Protocolo TCP/IP</button>
+                            <button class="w-full text-left p-3 border rounded-lg hover:bg-gray-50 transition-colors" onclick="checkAnswer(this, true, 'Correto! A Multiplexação (neste caso, FDM - divisão por frequência) divide o cabo em várias \'pistas\' virtuais (canais) para trafegar dados ao mesmo tempo.')">C) Multiplexação</button>
+                            <button class="w-full text-left p-3 border rounded-lg hover:bg-gray-50 transition-colors" onclick="checkAnswer(this, false)">D) Sinalização Digital</button>
+                        </div>
+                        <div class="mt-4 hidden p-3 rounded-lg text-sm feedback-div"></div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Desafio Prático -->
+            <section id="desafio" class="scroll-mt-24 fade-in mb-12">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="bg-gradient-to-r from-orange-400 to-red-500 p-3 rounded-lg text-white shadow-md"><i class="fas fa-trophy text-xl"></i></div>
+                    <h2 class="text-3xl font-bold text-gray-800">Desafio Prático: O Arquiteto de Redes</h2>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg border border-orange-200 overflow-hidden">
+                    <div class="bg-orange-50 p-6 border-b border-orange-100">
+                        <h3 class="font-bold text-xl text-orange-800 mb-3">Cenário: Empresa "TechAgro"</h3>
+                        <p class="text-gray-700 mb-4">
+                            Você foi contratado para projetar a rede de comunicação da fazenda inteligente TechAgro. Você precisa justificar suas escolhas técnicas para 3 situações específicas.
+                        </p>
+                        <ul class="list-decimal list-inside space-y-2 text-sm text-gray-800">
+                            <li><strong>Conexão da Sede para o Silo de Armazenamento:</strong> Estão separados por 5 km. Precisa de altíssima velocidade e não pode sofrer interferência das tempestades elétricas constantes na região.</li>
+                            <li><strong>Sensores de umidade no campo:</strong> Centenas de pequenos sensores espalhados na lavoura precisam enviar dados para a central (mas nunca recebem comandos de volta). Qual o meio de transmissão e o modo de operação ideal?</li>
+                            <li><strong>Comunicação da Equipe (Tratores):</strong> Os motoristas precisam se comunicar com a central rapidamente via rádio, onde a central fala e os tratores escutam, mas quando o trator vai responder, a central precisa escutar.</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="p-6 bg-white">
+                        <p class="text-sm text-gray-500 mb-3"><i class="fas fa-pencil-alt mr-2"></i>Escreva sua análise mentalmente (ou em um papel) e depois compare com a solução sugerida.</p>
+                        <button onclick="toggleSolution()" id="btn-solution" class="bg-orange-500 hover:bg-orange-600 text-white font-bold py-2 px-6 rounded-lg transition-colors shadow-md">
+                            Ver Solução Sugerida <i class="fas fa-chevron-down ml-2"></i>
+                        </button>
+                        
+                        <div id="solution-panel" class="hidden mt-6 bg-green-50 p-5 rounded-lg border border-green-200 text-sm text-green-900 space-y-4">
+                            <h4 class="font-bold text-green-800 border-b border-green-300 pb-2">Solução Sugerida do Especialista</h4>
+                            <div>
+                                <strong>1. Sede para o Silo (5 km):</strong><br>
+                                <strong>Meio:</strong> Fibra Óptica. Justificativa: Cobre grandes distâncias (5km) sem perda significativa de sinal e é imune a interferências eletromagnéticas (tempestades/raios).
+                            </div>
+                            <div>
+                                <strong>2. Sensores no campo:</strong><br>
+                                <strong>Meio:</strong> Não guiado (Rádio/Wireless/IoT). Não é viável passar cabos na lavoura inteira.<br>
+                                <strong>Modo de Operação:</strong> Simplex. Como os sensores apenas enviam dados e nunca recebem, a comunicação flui em um único sentido.
+                            </div>
+                            <div>
+                                <strong>3. Comunicação da Equipe (Tratores via rádio):</strong><br>
+                                <strong>Modo de Operação:</strong> Half-Duplex. Ambos os lados transmitem e recebem, mas não simultaneamente na mesma frequência (modelo "câmbio, desligo").
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 text-center mt-12">
+        <p class="text-gray-400 text-sm">&copy; Aula Interativa de Redes de Computadores - Criado para fins educacionais.</p>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // Check quiz answers
+        function checkAnswer(buttonElement, isCorrect, explanation = '') {
+            // Find the parent question container
+            const container = buttonElement.closest('.quiz-question');
+            const buttons = container.querySelectorAll('button');
+            const feedback = container.querySelector('.feedback-div');
+            
+            // Disable all buttons in this question
+            buttons.forEach(btn => {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-gray-50');
+                btn.classList.add('cursor-not-allowed', 'opacity-50');
+            });
+
+            // Style the clicked button
+            buttonElement.classList.remove('opacity-50');
+            if (isCorrect) {
+                buttonElement.classList.add('correct-answer', 'font-bold');
+                feedback.innerHTML = `<strong><i class="fas fa-check-circle text-green-600 mr-2"></i> Correto!</strong> ${explanation}`;
+                feedback.classList.add('bg-green-50', 'text-green-800', 'border', 'border-green-200', 'block');
+                feedback.classList.remove('hidden');
+            } else {
+                buttonElement.classList.add('wrong-answer', 'font-bold');
+                
+                // Highlight the correct answer for the user
+                buttons.forEach(btn => {
+                    // We identify the correct button by checking its onclick attribute string
+                    if(btn.getAttribute('onclick').includes('true')) {
+                       btn.classList.remove('opacity-50');
+                       btn.classList.add('border-green-500', 'border-2');
+                    }
+                });
+
+                feedback.innerHTML = `<strong><i class="fas fa-times-circle text-red-600 mr-2"></i> Incorreto.</strong> Reveja o conceito na seção acima.`;
+                feedback.classList.add('bg-red-50', 'text-red-800', 'border', 'border-red-200', 'block');
+                feedback.classList.remove('hidden');
+            }
+        }
+
+        // Toggle Challenge Solution
+        function toggleSolution() {
+            const panel = document.getElementById('solution-panel');
+            const btn = document.getElementById('btn-solution');
+            
+            if (panel.classList.contains('hidden')) {
+                panel.classList.remove('hidden');
+                panel.classList.add('fade-in');
+                btn.innerHTML = 'Ocultar Solução <i class="fas fa-chevron-up ml-2"></i>';
+                btn.classList.replace('bg-orange-500', 'bg-gray-500');
+                btn.classList.replace('hover:bg-orange-600', 'hover:bg-gray-600');
+            } else {
+                panel.classList.add('hidden');
+                panel.classList.remove('fade-in');
+                btn.innerHTML = 'Ver Solução Sugerida <i class="fas fa-chevron-down ml-2"></i>';
+                btn.classList.replace('bg-gray-500', 'bg-orange-500');
+                btn.classList.replace('hover:bg-gray-600', 'hover:bg-orange-600');
+            }
+        }
+    </script>
+</body>
+</html>
